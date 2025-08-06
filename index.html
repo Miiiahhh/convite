@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite Especial - Daiane e Adriano</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Música de fundo (sem autoplay) -->
+    <audio id="musicaFundo" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+        <source src="musica.ogg" type="audio/ogg">
+        <source src="musica.wav" type="audio/wav">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <!-- Controles de áudio (opcional) -->
+    <div class="controles-audio" id="controlesAudio" style="display: none;">
+        <button id="btnMute" class="btn-audio">🔊</button>
+        <input type="range" id="volumeSlider" min="0" max="100" value="50" class="volume-slider">
+    </div>
+
+    <!-- Apenas alianças com diamantes animadas no fundo -->
+    <div class="coracoes-fundo">
+        <div class="alianca-flutuante" style="left: 5%; animation-delay: 0s;"></div>
+        <div class="alianca-flutuante" style="left: 15%; animation-delay: 3s;"></div>
+        <div class="alianca-flutuante" style="left: 25%; animation-delay: 6s;"></div>
+        <div class="alianca-flutuante" style="left: 35%; animation-delay: 2s;"></div>
+        <div class="alianca-flutuante" style="left: 45%; animation-delay: 8s;"></div>
+        <div class="alianca-flutuante" style="left: 55%; animation-delay: 1s;"></div>
+        <div class="alianca-flutuante" style="left: 65%; animation-delay: 5s;"></div>
+        <div class="alianca-flutuante" style="left: 75%; animation-delay: 4s;"></div>
+        <div class="alianca-flutuante" style="left: 85%; animation-delay: 7s;"></div>
+        <div class="alianca-flutuante" style="left: 95%; animation-delay: 2.5s;"></div>
+        <div class="alianca-flutuante" style="left: 10%; animation-delay: 9s;"></div>
+        <div class="alianca-flutuante" style="left: 30%; animation-delay: 1.5s;"></div>
+        <div class="alianca-flutuante" style="left: 50%; animation-delay: 6.5s;"></div>
+        <div class="alianca-flutuante" style="left: 70%; animation-delay: 3.5s;"></div>
+        <div class="alianca-flutuante" style="left: 90%; animation-delay: 4.5s;"></div>
+    </div>
+
+    <div class="convite-container">
+        <div class="envelope-fechado" id="envelope" onclick="abrirEnvelope()">
+            <h2 class="nome-envelope">Edna...</h2>
+            <div class="envelope-visual">
+                <div class="envelope-flap"></div>
+                <div class="envelope-seal">
+                    <img src="selo-casal.png" alt="Selo do casal" class="seal-casal-img" />
+                </div>
+            </div>
+            <p class="clique-instrucao">Clique para abrir o convite</p>
+        </div>
+
+        <div class="conteudo-convite" id="conteudo">
+            <div class="slide">
+                <div class="envelope-top"></div>
+                <div class="envelope-content">
+                    <div class="hearts">
+                        <div class="heart"></div>
+                        <div class="heart"></div>
+                        <div class="heart"></div>
+                        <div class="heart"></div>
+                    </div>
+                    <h1 class="titulo">Nosso Convite Especial</h1>
+                    <p class="subtitulo">Do coração para você</p>
+                    <div style="border-top: 2px solid #1a3d1a; width: 50px; margin: 15px auto;"></div>
+                    <p class="saudacao">Querida amiga do coração,</p>
+                    
+                    <div class="mensagem-content">
+                        Nosso grande dia está chegando, e não poderíamos imaginar esse momento especial sem você ao nosso lado.
+                        Por isso, queremos convidá-la para ser nossa <span class="destaque">madrinha de casamento!</span>
+                        Será uma honra compartilhar essa jornada com pessoa tão querida e importante para nós.
+                    </div>
+                    
+                    <div class="nomes-container">
+                        <p class="mensagem-amor">Com todo nosso amor, carinho e gratidão por fazerem parte da nossa história...</p>
+                        <h3 class="nomes">Daiane e Adriano <span style="color: #ff6b9d;">💕</span></h3>
+                        <div class="feito-amor">Feito com amor</div>
+                    </div>
+                    
+                    <div class="botao-fechar">
+                        <button class="btn-fechar" onclick="fecharEnvelope()">Fechar Convite</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis globais para controle de áudio
+        let musica = null;
+        let musicaTocando = false;
+
+        // Inicialização quando a página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            musica = document.getElementById('musicaFundo');
+            
+            // Configurar volume inicial
+            if (musica) {
+                musica.volume = 0.5; // Volume 50%
+            }
+
+            // Configurar controles de áudio
+            const volumeSlider = document.getElementById('volumeSlider');
+            const btnMute = document.getElementById('btnMute');
+
+            if (volumeSlider) {
+                volumeSlider.addEventListener('input', function() {
+                    if (musica) {
+                        musica.volume = this.value / 100;
+                    }
+                });
+            }
+
+            if (btnMute) {
+                btnMute.addEventListener('click', function() {
+                    if (musica) {
+                        if (musica.muted) {
+                            musica.muted = false;
+                            this.textContent = '🔊';
+                        } else {
+                            musica.muted = true;
+                            this.textContent = '🔇';
+                        }
+                    }
+                });
+            }
+        });
+
+        function abrirEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const conteudo = document.getElementById('conteudo');
+            const controlesAudio = document.getElementById('controlesAudio');
+            
+            // Adicionar animação de abertura
+            envelope.classList.add('envelope-aberto');
+            
+            // Tocar música após a animação do envelope
+            setTimeout(() => {
+                envelope.style.display = 'none';
+                conteudo.classList.add('ativo');
+                
+                // Iniciar música
+                if (musica && !musicaTocando) {
+                    musica.play().then(() => {
+                        musicaTocando = true;
+                        // Mostrar controles de áudio
+                        if (controlesAudio) {
+                            controlesAudio.style.display = 'flex';
+                        }
+                        console.log('Música iniciada com sucesso!');
+                    }).catch(error => {
+                        console.log('Erro ao tocar música:', error);
+                        // Se der erro, pode mostrar uma mensagem opcional
+                    });
+                }
+            }, 800);
+        }
+
+        function fecharEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const conteudo = document.getElementById('conteudo');
+            const controlesAudio = document.getElementById('controlesAudio');
+            
+            // Esconder conteúdo
+            conteudo.classList.remove('ativo');
+            
+            // Pausar música
+            if (musica && musicaTocando) {
+                musica.pause();
+                musicaTocando = false;
+                // Esconder controles
+                if (controlesAudio) {
+                    controlesAudio.style.display = 'none';
+                }
+            }
+            
+            // Mostrar envelope novamente
+            setTimeout(() => {
+                envelope.style.display = 'block';
+                envelope.classList.remove('envelope-aberto');
+            }, 300);
+        }
+
+        // Tratamento de erro para navegadores que não suportam autoplay
+        window.addEventListener('load', function() {
+            if (musica) {
+                musica.addEventListener('error', function(e) {
+                    console.log('Erro no carregamento do áudio:', e);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
